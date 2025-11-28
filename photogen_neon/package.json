@@ -1,0 +1,21 @@
+{
+  "name":"photogen-neon",
+  "version":"0.1.0",
+  "private": true,
+  "main":"electron-main.js",
+  "scripts":{
+    "postinstall":"cd frontend && npm install",
+    "start":"electron .",
+    "dist:win":"cd frontend && npm run build && electron-builder --win --x64"
+  },
+  "devDependencies":{
+    "electron":"^26.0.0",
+    "electron-builder":"^24.6.0"
+  },
+  "build":{
+    "appId":"com.photogen.neon",
+    "productName":"PhotoGenerator Neon",
+    "files":["frontend/dist/**","electron-main.js","package.json"],
+    "win":{"target":["nsis","portable"]}
+  }
+}
